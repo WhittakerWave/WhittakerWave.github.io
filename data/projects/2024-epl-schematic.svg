@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="268" viewBox="0 0 390 268" role="img" aria-labelledby="name note">
+  <title id="name">Photoacoustic amplification in a one-dimensional resonator</title>
+  <desc id="note">An orange laser spot scans at the speed of sound. The blue pressure pulse reflects and builds up. At the midpoint the pressure peaks grow with successive passes. Schematic using the timing of Fig. 4 in Yan, Song and Diebold, EPL 146, 30001 (2024). Amplitudes and pulse shapes are illustrative.</desc>
+  <style>
+    svg { --paper:#fff; --ink:#23384b; --edge:#52677b; --pale:#dfebf2; --steel:#97aaba; --blue:#086cbc; --aqua:#30aaf4; --beam:#d54d0b; --hot:#ffca33; }
+    text { font-family:Arial,Helvetica,sans-serif; font-size:22px; fill:var(--ink); }
+    .move { transform:translate(111px,0); }
+    .reveal { transform:translate(322px,0); }
+    .pressure { opacity:1; }
+    @media (prefers-reduced-motion:no-preference) {
+      .move { animation:scan 7.5s linear infinite; }
+      .reveal { animation:record 7.5s linear infinite; }
+      .pressure { animation:gain 7.5s linear infinite; }
+      .live { animation:fade 7.5s linear infinite; }
+      @keyframes scan {
+        0%,28%,56% { transform:translate(27px,0); }
+        14%,42%,70% { transform:translate(363px,0); }
+        80.5%,100% { transform:translate(111px,0); }
+      }
+      @keyframes record { 0% { transform:translate(0,0); } 80.5%,100% { transform:translate(322px,0); } }
+      @keyframes gain { 0% { opacity:.16; } 80.5%,100% { opacity:1; } }
+      @keyframes fade { 0%,100% { opacity:0; } 2%,95% { opacity:1; } }
+    }
+  </style>
+  <defs>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="var(--steel)" stop-opacity=".65"/><stop offset=".14" stop-color="var(--paper)"/>
+      <stop offset=".45" stop-color="var(--pale)" stop-opacity=".40"/><stop offset=".9" stop-color="var(--steel)" stop-opacity=".45"/>
+      <stop offset="1" stop-color="var(--pale)"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="var(--edge)"/><stop offset=".2" stop-color="var(--pale)"/>
+      <stop offset=".56" stop-color="var(--steel)"/><stop offset=".9" stop-color="var(--edge)"/><stop offset="1" stop-color="var(--steel)"/>
+    </linearGradient>
+    <linearGradient id="band">
+      <stop stop-color="var(--aqua)" stop-opacity="0"/><stop offset=".25" stop-color="var(--aqua)" stop-opacity=".3"/>
+      <stop offset=".5" stop-color="var(--blue)" stop-opacity=".95"/><stop offset=".75" stop-color="var(--aqua)" stop-opacity=".3"/>
+      <stop offset="1" stop-color="var(--aqua)" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="light" x2="0" y2="1">
+      <stop stop-color="var(--beam)" stop-opacity=".12"/><stop offset="1" stop-color="var(--beam)" stop-opacity=".85"/>
+    </linearGradient>
+    <radialGradient id="focus">
+      <stop stop-color="var(--paper)"/><stop offset=".22" stop-color="var(--hot)"/><stop offset=".48" stop-color="var(--beam)"/>
+      <stop offset="1" stop-color="var(--beam)" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="tube"><rect x="27" y="49" width="336" height="63"/></clipPath>
+    <clipPath id="recorded"><rect class="reveal" x="-309" y="135" width="336" height="100"/></clipPath>
+    <g id="end">
+      <rect x="10" y="43" width="17" height="75" rx="4" fill="url(#wall)" stroke="var(--edge)" stroke-width="2"/>
+      <path d="M26 45V116" stroke="var(--ink)" stroke-width="4"/>
+      <path d="M15 49V111" stroke="var(--paper)" stroke-opacity=".56" stroke-width="2"/>
+    </g>
+    <path id="peaks" d="M27 228H40 C51 228 50 214 55 214 S59 228 70 228 H96 C106 228 106 200 111 200 S116 228 126 228 H152 C162 228 162 186 167 186 S172 228 182 228 H208 C218 228 218 172 223 172 S228 228 238 228 H264 C274 228 274 158 279 158 S284 228 294 228 H320 C330 228 330 144 335 144 S340 228 350 228 H363"/>
+  </defs>
+  <g fill="none" stroke="var(--beam)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 18H71M36 10L26 18 36 26M319 18H364M354 10L364 18 354 26"/>
+  </g>
+  <text x="195" y="25" text-anchor="middle" style="fill:var(--beam);font-weight:600">Scan at sound speed</text>
+  <rect x="27" y="49" width="336" height="63" fill="url(#glass)" stroke="var(--edge)" stroke-width="2"/>
+  <path d="M27 81H363" fill="none" stroke="var(--steel)" stroke-width="1.8" stroke-dasharray="7 7"/>
+  <g clip-path="url(#tube)" class="live">
+    <g class="move">
+      <g class="pressure">
+        <rect x="-69" y="49" width="138" height="63" fill="url(#band)"/>
+        <g fill="none" stroke="var(--blue)" stroke-width="2.6">
+          <ellipse cx="-34" cy="80.5" rx="5" ry="30" opacity=".24"/><ellipse cx="34" cy="80.5" rx="5" ry="30" opacity=".24"/>
+          <ellipse cx="-21" cy="80.5" rx="5" ry="30" opacity=".5"/><ellipse cx="21" cy="80.5" rx="5" ry="30" opacity=".5"/>
+          <ellipse cx="-10" cy="80.5" rx="5" ry="30" opacity=".85"/><ellipse cx="10" cy="80.5" rx="5" ry="30" opacity=".85"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <path d="M27 57H363" stroke="var(--paper)" stroke-opacity=".65" stroke-width="3"/>
+  <use xlink:href="#end"/><use xlink:href="#end" transform="translate(390 0) scale(-1 1)"/>
+  <g class="move">
+    <g class="live">
+      <path d="M-16 32H16L4 81H-4Z" fill="url(#light)"/>
+      <path d="M0 34V81" stroke="var(--beam)" stroke-width="5"/>
+      <circle cy="81" r="17" fill="url(#focus)"/>
+      <circle cy="81" r="5.8" fill="var(--hot)" stroke="var(--paper)" stroke-width="2"/>
+    </g>
+  </g>
+  <path d="M195 81V116" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="195" cy="81" r="4.5" fill="var(--ink)"/>
+  <path d="M184 113H206V121L199 127H191L184 121Z" fill="url(#wall)" stroke="var(--edge)" stroke-width="2"/>
+  <path d="M182 113H208" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+  <g fill="none" stroke="var(--edge)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M27 136V228H368 M20 145L27 136 34 145M360 221L368 228 360 235M27 228v6M139 228v6M251 228v6"/>
+  </g>
+  <text x="43" y="152" style="fill:var(--blue);font-weight:600">Pressure at center</text>
+  <path d="M48 215.75L340 142.75" fill="none" stroke="var(--blue)" stroke-width="2.4" stroke-dasharray="6 7" opacity=".52"/>
+  <use xlink:href="#peaks" fill="var(--aqua)" fill-opacity=".08" stroke="var(--steel)" stroke-width="2.4" opacity=".5"/>
+  <g clip-path="url(#recorded)" class="live">
+    <use xlink:href="#peaks" stroke="var(--blue)" stroke-width="4.5" stroke-linejoin="round" fill="var(--aqua)" fill-opacity=".42"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="27" y="258">0</text><text x="139" y="258">2</text><text x="251" y="258">4</text><text x="351" y="258">6 ms</text>
+  </g>
+</svg>
